@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baixar arquivos do Framer</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#1b272b}button{font:inherit;padding:12px 20px;border:1px solid #1b272b;background:#f6f4f0;cursor:pointer}#log{font:12px ui-monospace,monospace;white-space:pre-wrap;margin-top:20px}</style>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script></head>
+<body>
+<h1>Baixar imagens, vídeos e fontes do Framer</h1>
+<p>Clique no botão. O navegador baixa os 45 arquivos que o site usa e entrega um <code>framer-assets.zip</code>. Faça isso <strong>antes</strong> de cancelar a assinatura do Framer.</p>
+<button id="go">Baixar tudo (.zip)</button>
+<div id="log"></div>
+<script>
+const URLS = [
+"https://framerusercontent.com/assets/33CHUntoAEua73YuLanbWY5SmY.woff2",
+"https://framerusercontent.com/assets/8jKl4U1POfW5jvTQlOh4CBTfQ.woff2",
+"https://framerusercontent.com/assets/UDe408qu44cPpvN0wJUxuqlMR8.mp4",
+"https://framerusercontent.com/assets/ekR3EsRwRsBFGPhxhcdaiges4ds.woff2",
+"https://framerusercontent.com/assets/qWP0fXQWAccc4LTNXk5TFKP1cv8.mp4",
+"https://framerusercontent.com/assets/rFKQaJfpBPqOZfOUBPxMAWt8Y.mp4",
+"https://framerusercontent.com/images/0v9Qki8ieBwFwF70rvSsqsIHaVs.webp",
+"https://framerusercontent.com/images/1QNdb7dWKZcmlFrkTHytbF4wM.webp",
+"https://framerusercontent.com/images/3S7oLxZFgN4T1L6FR2nBEk48.png",
+"https://framerusercontent.com/images/3foa3Oi2iygdrFM0jjlMEWqUbg.png",
+"https://framerusercontent.com/images/6qSL2ZcBsYXEIvE4GCQUEzWjY.png",
+"https://framerusercontent.com/images/7CJWtFwZjQFBFrFkwH0VZ8xVM.jpg",
+"https://framerusercontent.com/images/7I6aCkA5e3VcUYUuelWBFZFn4Q.png",
+"https://framerusercontent.com/images/8haI4WNyE1iQfnIkurTL882mLlI.png",
+"https://framerusercontent.com/images/9AhY1q753vrNg7B9goE76w1YxU.webp",
+"https://framerusercontent.com/images/Ad1r9TDdutyhUa9pwRzEx5asEYs.png",
+"https://framerusercontent.com/images/BhbM5HOaNJjTLTuc0kmrDvIyUM.png",
+"https://framerusercontent.com/images/CE78dRq806bGw4bkt90x2nM2C5s.png",
+"https://framerusercontent.com/images/CsB8vfHIq6F9ZXvXfVSGZ6Dk.webp",
+"https://framerusercontent.com/images/DBQsgFIL8Y5nvBush5hCoP3Qg.png",
+"https://framerusercontent.com/images/Ea6Qi3T66PvizifjljziCaAQk.png",
+"https://framerusercontent.com/images/FodEg0mFYyaZuxnq9S6GmcsgRE.webp",
+"https://framerusercontent.com/images/Jd3cMkfz5rtXGGnzwxJC5ebtLc.png",
+"https://framerusercontent.com/images/K0IE20UeGnPABweRP0eAY9I51qo.jpg",
+"https://framerusercontent.com/images/MdSA3so54SAIshtjpcashsN0o.png",
+"https://framerusercontent.com/images/N6rlvPLvdmSCm0yRi8V1p1K4.png",
+"https://framerusercontent.com/images/Q6vikAjC1Duxh5JVT0swBLhyEWA.png",
+"https://framerusercontent.com/images/Tyi6DHS6WnhK9b42hIeveJZLozw.png",
+"https://framerusercontent.com/images/XnnTxjLhHCPyWuWa9e1bef100.png",
+"https://framerusercontent.com/images/XtYIeZirgoNyw9jQGKoGYoat7E.png",
+"https://framerusercontent.com/images/Ytb53ozXWowNHaGk8yO5VtmDwTU.gif",
+"https://framerusercontent.com/images/dfTw1GC9CYLYgLgqLIyvZEUAYk.webp",
+"https://framerusercontent.com/images/eErzEhD6b9V2SCpgCE1qSwYqqk.png",
+"https://framerusercontent.com/images/emdr82Jm2b3doXdobDW3ZeJPps.webp",
+"https://framerusercontent.com/images/h1ser2aGPBsU1ZsvS7WUi4aDK4.png",
+"https://framerusercontent.com/images/p90XzH5iclUoUlGSVg51mESF5gw.png",
+"https://framerusercontent.com/images/qPRYWF9OPxmNrIb2mHeGzVTlTI.png",
+"https://framerusercontent.com/images/qvyY27uCncE2zrS9P6vAHv4wXaY.png",
+"https://framerusercontent.com/images/rrL7SXVeXkEULfApR5w4QJaHw.png",
+"https://framerusercontent.com/images/s8rdKBjePi1DkDWKvVjMK61ON4.jpg",
+"https://framerusercontent.com/images/vEWIGSqgrJIrzvwFBwjIzye8cVo.png",
+"https://framerusercontent.com/images/vZ8BBtclUCP4Ef2NuKIJsaWtVQY.png",
+"https://framerusercontent.com/images/vhzuElk6GFvdiTUMSggCpUhUk0.png",
+"https://framerusercontent.com/images/wLV5ZltByLU89BrARRQew2pJfew.webp",
+"https://framerusercontent.com/images/zQNJcjdjeVOStyrP6yLbb3Rmq8E.png"
+];
+document.getElementById("go").onclick = async () => {
+  const log = document.getElementById("log"); const zip = new JSZip(); let ok = 0;
+  for (const u of URLS) {
+    try { const r = await fetch(u); if (!r.ok) throw r.status; zip.file(u.split("/").pop(), await r.blob()); ok++; log.textContent += "ok  " + u.split("/").pop() + "\n"; }
+    catch (e) { log.textContent += "ERRO " + u + "\n"; }
+  }
+  log.textContent += "\n" + ok + " de " + URLS.length + " arquivos. Gerando o zip...\n";
+  const blob = await zip.generateAsync({ type: "blob" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "framer-assets.zip"; a.click();
+};
+</script></body></html>
