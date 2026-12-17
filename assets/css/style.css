@@ -26,6 +26,17 @@
   --white: #fff;
   --muted: #666;
 
+  /* Design System (Figma: portfolio-v0 / style guide / cores) */
+  --ds-green: #003e32;    /* green 2 */
+  --ds-navy: #1d1852;     /* navy blue */
+  --ds-lime: #c2de89;     /* flufly green */
+  --ds-yellow: #ddad34;   /* almost orange yellow */
+  --ds-pink: #de668c;     /* not so pinky */
+  --ds-journal: #fdfff1;  /* journal biege */
+  --ds-bg: #fffdfe;       /* beigebg */
+  --ds-black: #1d1d1d;    /* black not so black */
+  --ds-wood: #2c2928;     /* black wood */
+
   /* fontes */
   --serif: "Grenette Pro", "Crimson Pro", Georgia, serif;
   --mono: "Sometype Mono", ui-monospace, Menlo, monospace;
@@ -216,14 +227,14 @@ body.paper .site-footer .torn path { fill: var(--paper); }
 .spines { display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding-top: 20px; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .filler { flex: none; position: relative; border-radius: 2px; box-shadow: inset -5px 0 8px -5px rgba(0,0,0,.2); }
 .filler::after { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 2px; background: rgba(31,36,38,.2); }
-.spine { flex: none; position: relative; display: block; width: 58px; height: 340px; overflow: hidden; text-decoration: none; color: var(--ink); transition: width 0.3s var(--spine-ease); }
+.spine { flex: none; position: relative; display: block; width: 58px; height: 340px; overflow: hidden; text-decoration: none; color: var(--t, var(--ink)); transition: width 0.3s var(--spine-ease); }
 .spine .box { position: absolute; top: 0; left: 0; width: 298px; height: 340px; display: flex; transition: transform 0.3s var(--spine-ease); }
 .spine .face { width: 58px; height: 340px; flex: none; position: relative; background: var(--c); border-radius: 2px; box-shadow: inset -6px 0 10px -6px rgba(0,0,0,.22), inset 4px 0 6px -4px rgba(255,255,255,.25); }
 .spine .face::before, .spine .face::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: rgba(31,36,38,.25); }
 .spine .face::before { top: 26px; } .spine .face::after { top: 312px; }
 .spine .label { position: absolute; left: -141px; top: 141px; width: 340px; height: 58px; transform: rotate(-90deg); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 44px; }
 .spine .label .t { font-family: var(--serif); font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.spine .label .m { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; color: rgba(31,36,38,.7); }
+.spine .label .m { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; color: var(--t, var(--ink)); opacity: .7; }
 .spine .coverface { width: 240px; height: 340px; flex: none; background: var(--c); border-radius: 2px 6px 6px 2px; padding: 22px 22px 20px 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 8px 0 10px -8px rgba(0,0,0,.25); }
 .spine .coverface .cat, .spine .coverface .read { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
 .spine .coverface .art { height: 150px; border-radius: 3px; background: rgba(31,36,38,.10) center/cover no-repeat; }
@@ -260,7 +271,7 @@ body.paper .site-footer .torn path { fill: var(--paper); }
   .t-body-3 { font-size: 20px; }
 }
 
-/* ---------- Case longo (Aiva) ---------- */
+/* ---------- Case longo (layout de seções) ---------- */
 .long { padding: 160px var(--gutter) 100px; display: flex; flex-direction: column; align-items: center; gap: 70px; overflow: hidden; }
 .long .block { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 70px; }
 .long .text { width: 880px; max-width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
@@ -308,3 +319,22 @@ figure, blockquote { margin: 0; }
   .hero .wrap { padding: 72px 0; }
   .work { padding-top: 48px; }
 }
+
+/* ---------- Cases: cores do Design System ---------- */
+body.is-case {
+  --paper: var(--ds-journal);
+  --ink: var(--ds-black);
+  --ink-95: rgba(29, 29, 29, 0.95);
+  --ink-89: rgba(29, 29, 29, 0.89);
+  --ink-85: rgba(29, 29, 29, 0.85);
+  --ink-60: rgba(29, 29, 29, 0.6);
+  --ink-45: rgba(29, 29, 29, 0.45);
+  --ink-15: rgba(29, 29, 29, 0.15);
+  color: var(--ink);
+}
+body.is-case .case-head h1 { color: var(--ds-green); }
+body.is-case .case-head hr { background: var(--ds-green); opacity: .35; }
+body.is-case .case-content h3 { color: var(--ds-green); }
+body.is-case .case-content blockquote { border-left-color: var(--ds-pink); }
+body.is-case .case-content em { color: var(--ds-navy); }
+body.is-case .case-content a { color: var(--ds-navy); }
