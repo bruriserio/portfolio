@@ -30,7 +30,7 @@
   els.forEach((el) => io.observe(el));
 })();
 
-// 2) "Hi, I'm Bruna": o nome troca sozinho entre as assinaturas manuscritas a cada 0.9s.
+// 2) "Hi, I'm Bruna": no hover, o nome troca entre as assinaturas manuscritas a cada 0.9s.
 (function handName() {
   const HANDS = [
     "N6rlvPLvdmSCm0yRi8V1p1K4.png",
@@ -54,11 +54,23 @@
       return img;
     });
     let i = 0;
+    let timer = null;
     const show = () => {
       imgs.forEach((im, k) => im.classList.toggle("on", k === i));
       i = (i + 1) % imgs.length;
     };
-    show();
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(show, STEP);
+    el.addEventListener("mouseenter", () => {
+      if (timer) return;
+      el.classList.add("cycling");
+      i = 0;
+      show();
+      timer = setInterval(show, STEP);
+    });
+    el.addEventListener("mouseleave", () => {
+      clearInterval(timer);
+      timer = null;
+      el.classList.remove("cycling");
+      imgs.forEach((im) => im.classList.remove("on"));
+    });
   });
 })();
