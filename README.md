@@ -9,7 +9,6 @@ Portfolio da Bruna Risério em HTML, CSS e JavaScript puros. Não tem build, nem
 | Home | `index.html` |
 | Work (todos os projetos) | `projects/index.html` |
 | Cases do CMS | `projects/<nome-do-case>/index.html` |
-| Aiva | `aiva/index.html` |
 | About | `about/index.html` |
 | Página de erro | `404.html` |
 | Estilos (cores, fontes, espaçamentos, animações) | `assets/css/style.css` |
