@@ -122,9 +122,13 @@ body.paper .site-header { background: var(--paper); }
 .logo .hand.on { opacity: 1; }
 .logo.cycling svg { opacity: 0; }
 .hero .kicker { display: flex; align-items: center; justify-content: center; gap: 0.35em; }
-.hand-name { position: relative; display: inline-block; width: 150px; height: 44px; }
-.hand-name img { position: absolute; left: 50%; top: 50%; height: 44px; width: auto; max-width: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.hand-name { position: relative; display: inline-grid; place-items: center; height: 44px; cursor: default; }
+.hand-name > * { grid-area: 1 / 1; }
+.hand-name .hand-text { transition: opacity 0.3s ease; }
+.hand-name img { height: 44px; width: auto; max-width: none; opacity: 0; transition: opacity 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); pointer-events: none; }
 .hand-name img.on { opacity: 1; }
+.hand-name.cycling .hand-text { opacity: 0; }
+.hand-name img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
 /* ---------- Hero ---------- */
 .hero { padding: 0 var(--gutter); }
@@ -332,3 +336,7 @@ body.is-case .case-content h3 { color: var(--ds-green); }
 body.is-case .case-content blockquote { border-left-color: var(--ds-pink); }
 body.is-case .case-content em { color: var(--ds-navy); }
 body.is-case .case-content a { color: var(--ds-navy); }
+
+/* Sem viúvas */
+p, li, blockquote { text-wrap: pretty; }
+h1, h2, h3, .hero .sub, .case-head p { text-wrap: balance; }
