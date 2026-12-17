@@ -30,8 +30,8 @@
   els.forEach((el) => io.observe(el));
 })();
 
-// 2) Logo: no hover, troca pelas assinaturas manuscritas a cada 0.9s.
-(function logo() {
+// 2) "Hi, I'm Bruna": o nome troca sozinho entre as assinaturas manuscritas a cada 0.9s.
+(function handName() {
   const HANDS = [
     "N6rlvPLvdmSCm0yRi8V1p1K4.png",
     "3foa3Oi2iygdrFM0jjlMEWqUbg.png",
@@ -44,34 +44,21 @@
   ];
   const BASE = "https://framerusercontent.com/images/"; // trocar por /assets/img/logo/ quando baixar as imagens
   const STEP = 900;
-  document.querySelectorAll(".logo").forEach((logo) => {
+  document.querySelectorAll(".hand-name").forEach((el) => {
     const imgs = HANDS.map((f) => {
       const img = document.createElement("img");
       img.src = BASE + f;
       img.alt = "";
-      img.className = "hand";
       img.setAttribute("aria-hidden", "true");
-      logo.appendChild(img);
+      el.appendChild(img);
       return img;
     });
     let i = 0;
-    let timer = null;
     const show = () => {
       imgs.forEach((im, k) => im.classList.toggle("on", k === i));
       i = (i + 1) % imgs.length;
     };
-    logo.addEventListener("mouseenter", () => {
-      if (timer) return;
-      logo.classList.add("cycling");
-      i = 0;
-      show();
-      timer = setInterval(show, STEP);
-    });
-    logo.addEventListener("mouseleave", () => {
-      clearInterval(timer);
-      timer = null;
-      logo.classList.remove("cycling");
-      imgs.forEach((im) => im.classList.remove("on"));
-    });
+    show();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(show, STEP);
   });
 })();
