@@ -241,7 +241,7 @@ body.paper .site-header { background: var(--paper); }
 .spine:hover .box, .spine:focus-visible .box { transform: translateX(-58px); transition: transform 0.8s var(--spine-ease) 0.3s; }
 
 /* ---------- About ---------- */
-.about { padding: 200px var(--gutter) 160px; }
+.about { padding: 56px var(--gutter) 160px; }
 .about .wrap { display: flex; flex-direction: column; gap: 80px; }
 .about-intro { display: flex; align-items: center; gap: 84px; }
 .about-intro > img { width: 614px; flex: none; border-radius: var(--radius); }
@@ -259,7 +259,7 @@ body.paper .site-header { background: var(--paper); }
 .feature svg { width: 32px; height: 32px; flex: none; margin-top: 2px; }
 .feature div { display: flex; flex-direction: column; gap: 10px; }
 @media (max-width: 1099px) {
-  .about { padding-top: 120px; }
+  .about { padding-top: 40px; }
   .about-intro, .about-main { flex-direction: column; align-items: stretch; gap: 48px; }
   .about-intro > img { width: 100%; }
   .about-main .left, .about-main .right, .about-intro .text { max-width: none; }
