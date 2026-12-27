@@ -18,6 +18,28 @@
 
   // Conteúdo de exemplo genérico: uma aula sobre escrever bons prompts.
   const BLOCKS = {
+    cover: {
+      name: "Cover",
+      hint: "Opens the module",
+      html: () => `
+        <div class="cb-cover">
+          <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
+          <span class="kicker">Module 02</span>
+          <h4>Writing strong prompts</h4>
+          <p>What separates a prompt the model can follow from one it has to guess at.</p>
+          <div class="meta"><span>5 lessons</span><span>· 12 min</span><span>· Beginner</span></div>
+        </div>`,
+    },
+    text: {
+      name: "Text",
+      hint: "Heading and paragraph",
+      html: () => `
+        <div class="cb-text">
+          <span class="kicker">Lesson 01</span>
+          <h5>Why the first line matters</h5>
+          <p>The model reads your prompt the way a new teammate reads a brief: it takes the first instruction as the most important one. Lead with the task, then add the context it needs to do it well.</p>
+        </div>`,
+    },
     cards: {
       name: "Card grid",
       hint: "Ideas side by side",
@@ -228,7 +250,7 @@
     const n = lesson.querySelectorAll(".cb-block").length;
     empty.hidden = n > 0;
     counter.textContent = n === 1 ? "1 block" : `${n} blocks`;
-    bar.style.width = Math.min(100, (n / 6) * 100) + "%";
+    bar.style.width = Math.min(100, (n / 8) * 100) + "%";
   }
 
   root.querySelector("[data-reset]").addEventListener("click", () => {
@@ -236,6 +258,6 @@
     START.forEach((k) => addBlock(k));
   });
 
-  const START = ["cards", "annotated"];
+  const START = ["cover", "text", "cards"];
   START.forEach((k) => addBlock(k));
 })();
