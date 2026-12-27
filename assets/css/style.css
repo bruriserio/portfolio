@@ -554,3 +554,52 @@ body.post .site-header a { color: inherit; }
   .post-figure { margin: 40px -20px; }
   .post-figure figcaption { padding: 0 20px; }
 }
+
+/* Post: coluna de texto + índice lateral */
+.post-layout { display: grid; grid-template-columns: 220px minmax(0, 680px) 220px; justify-content: center; gap: 56px; padding: 96px var(--gutter) 120px; }
+.post-layout .post-body { max-width: none; margin: 0; padding: 0; }
+.post-toc { position: sticky; top: 32px; align-self: start; font-family: var(--mono); font-size: 13px; line-height: 1.45; }
+.post-toc-label { margin: 0 0 14px; letter-spacing: .1em; text-transform: uppercase; color: rgba(29,29,29,.5); font-size: 12px; }
+.post-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--ink-15, rgba(0,0,0,.15)); }
+.post-toc li { margin: 0; }
+.post-toc a { display: block; padding: 7px 0 7px 16px; margin-left: -1px; border-left: 2px solid transparent; color: rgba(29,29,29,.65); text-decoration: none; transition: color .2s, border-color .2s; }
+.post-toc a:hover { color: var(--ink); }
+.post-toc a.is-active { color: var(--post-ink); border-left-color: var(--post-ink); }
+.post-toc details { display: none; }
+.post-layout .post-figure { margin: 56px 0; }
+.post-body h2 { scroll-margin-top: 24px; }
+.post-sources { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--ink-15, rgba(0,0,0,.15)); }
+.post-sources h3 { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(29,29,29,.55); margin: 0 0 14px; }
+.post-sources ol { padding-left: 1.2em; margin: 0; }
+.post-sources li { font-size: 15px !important; line-height: 1.5 !important; margin-bottom: 8px !important; }
+@media (max-width: 1240px) { .post-layout { grid-template-columns: 200px minmax(0, 680px); gap: 48px; } }
+@media (max-width: 960px) {
+  .post-layout { grid-template-columns: minmax(0, 680px); gap: 0; padding: 56px 20px 80px; }
+  .post-toc { position: static; margin-bottom: 40px; }
+  .post-toc-label, .post-toc > ol { display: none; }
+  .post-toc details { display: block; border: 1px solid var(--ink-15, rgba(0,0,0,.15)); border-radius: 8px; padding: 14px 18px; background: rgba(255,255,255,.5); }
+  .post-toc summary { cursor: pointer; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
+  .post-toc details ol { margin-top: 12px; }
+}
+
+/* Notes: lista de posts */
+.notes-head { padding: 72px var(--gutter) 40px; }
+.notes-head .wrap, .notes-list { max-width: 1120px; margin: 0 auto; }
+.notes-head h1 { margin: 0 0 14px; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -0.03em; color: var(--ds-green); }
+.notes-head p { margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.4; max-width: 44ch; color: rgba(29,29,29,.8); }
+.notes-list { list-style: none; padding: 0 var(--gutter) 120px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; box-sizing: content-box; }
+.note-card { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--post-ink); background: var(--post); border-radius: 4px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+.note-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(29,29,29,.12); }
+.note-card .note-text { padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.note-card .note-meta { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.note-card h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.015em; }
+.note-card p { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.4; opacity: .85; }
+.note-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 1000px) { .notes-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .notes-head { padding: 48px 20px 28px; } .notes-list { grid-template-columns: 1fr; padding: 0 20px 80px; } }
+@media (prefers-reduced-motion: reduce) { .note-card, .note-card:hover { transition: none; transform: none; } }
+
+/* Cor de destaque no fundo claro: em posts de cor escura, títulos e links usam a própria cor do post. */
+body.post { --post-accent: var(--post-ink); }
+.post-body h2, .post-body a, .post-sources a { color: var(--post-accent); }
+.post-toc a.is-active { color: var(--post-accent); border-left-color: var(--post-accent); }
