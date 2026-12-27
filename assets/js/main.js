@@ -74,3 +74,13 @@
     });
   });
 })();
+
+// Visitas: Vercel Web Analytics (sem cookies). Só roda no domínio do site.
+(function analytics() {
+  if (!/(^|\.)brunariserio\.com$/.test(location.hostname)) return;
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const s = document.createElement("script");
+  s.defer = true;
+  s.src = "/_vercel/insights/script.js";
+  document.head.appendChild(s);
+})();
