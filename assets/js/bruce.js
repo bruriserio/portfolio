@@ -5,7 +5,7 @@
 (function () {
   const CONFIG = {
     greeting: "Hi, I'm Bruce. She designs, I supervise. Want the short version?",
-    shortVersion: "Seven years in visual design. Presentations, learning design, brands. Based in Brazil, works remotely.",
+    shortVersion: "My mom is Bruna. Seven years in visual design: presentations, learning design, brands. She works from Brazil, remotely.",
     catFacts: [
       "I'm addicted to Churu. I can stop anytime. I won't.",
       "I have over 35 nicknames. Email my mom for the full list.",
@@ -22,8 +22,8 @@
       { src: "https://framerusercontent.com/images/K0IE20UeGnPABweRP0eAY9I51qo.jpg?scale-down-to=1024", alt: "Bruce" },
     ],
     aboutLines: [
-      "Now: Scale AI, with an Enablement team",
-      "Before: Accenture and EBANX",
+      "Now: Brand and web design at an agency",
+      "Before: Scale AI, Accenture and EBANX",
       "On the side: Brands for independent food and beverage makers",
       "Based in: Brazil, working remotely",
       "Speaks: Portuguese and English",
@@ -195,7 +195,7 @@
     b.setAttribute("role", "status");
     b.style.width = CONFIG.bubbleWidth + "px";
     const head = el("div", "bruce-head");
-    head.append(el("span", "bruce-name", "Bruce"));
+    head.append(el("span", "bruce-name", step === "short" ? "Bruce, on my mom" : "Bruce"));
     const x = el("button", "bruce-x", "x");
     x.type = "button"; x.setAttribute("aria-label", "Close");
     x.addEventListener("click", close);
