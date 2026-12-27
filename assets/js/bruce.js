@@ -5,7 +5,7 @@
 (function () {
   const CONFIG = {
     greeting: "Hi, I'm Bruce. She designs, I supervise. Want the short version?",
-    shortVersion: "My mom is Bruna. Seven years in visual design: presentations, learning design, brands. She works from Brazil, remotely.",
+    shortVersion: "My mom is Bruna. Seven years in visual design: brands, websites and visual systems for tech products. She works from Brazil, remotely.",
     catFacts: [
       "I'm addicted to Churu. I can stop anytime. I won't.",
       "I have over 35 nicknames. Email my mom for the full list.",
