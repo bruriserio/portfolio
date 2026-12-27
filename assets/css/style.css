@@ -603,3 +603,6 @@ body.post .site-header a { color: inherit; }
 body.post { --post-accent: var(--post-ink); }
 .post-body h2, .post-body a, .post-sources a { color: var(--post-accent); }
 .post-toc a.is-active { color: var(--post-accent); border-left-color: var(--post-accent); }
+
+.post-body > ol { padding-left: 1.3em; margin: 0 0 32px; }
+.post-body > ol li { margin-bottom: 16px; }
