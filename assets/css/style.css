@@ -610,7 +610,7 @@ body.post { --post-accent: var(--post-ink); }
 /* Destaque em papel: dentro da coluna, alinhado à direita, com o texto correndo ao lado.
    No celular: centralizado, na vertical. */
 .post-body .paper-note { container-type: inline-size; position: relative; box-sizing: border-box; width: min(360px, 100%); aspect-ratio: 1000 / 1260; margin: 48px auto; padding: 0; background: var(--sheet) center / 100% 100% no-repeat; border-radius: 0; color: var(--ds-black); }
-.post-body .paper-note p { position: absolute; inset: 20% 18% 17% 26%; display: flex; align-items: center; margin: 0; font-size: 7cqw; font-weight: 300; line-height: 1.32; letter-spacing: 0; text-wrap: pretty; transform: rotate(-1deg); }
+.post-body .paper-note p { position: absolute; inset: 20% 18% 17% 26%; display: flex; align-items: center; margin: 0; font-size: 7cqw; font-weight: 300; line-height: 1.32; letter-spacing: 0; text-wrap: balance; transform: rotate(-1deg); }
 .paper-green { --sheet: url("/assets/img/notes/paper-green.webp"); }
 .paper-pink { --sheet: url("/assets/img/notes/paper-pink.webp"); }
 .paper-navy { --sheet: url("/assets/img/notes/paper-navy.webp"); }
