@@ -97,7 +97,7 @@
 
   const isPhone = window.matchMedia("(max-width: 809px)").matches;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const size = isPhone ? Math.min(CONFIG.catSize, 102) : CONFIG.catSize;
+  const size = isPhone ? Math.min(CONFIG.catSize, 68) : CONFIG.catSize;
 
   const readNap = () => { try { return sessionStorage.getItem(NAP_KEY) === "1"; } catch (e) { return false; } };
   const writeNap = (v) => { try { v ? sessionStorage.setItem(NAP_KEY, "1") : sessionStorage.removeItem(NAP_KEY); } catch (e) {} };
