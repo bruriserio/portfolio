@@ -8,6 +8,7 @@
 /* Grenette Pro: fonte comercial (Production Type). Hoje os arquivos
    ainda vêm do Framer. Antes de cancelar o Framer, coloque os .woff2
    em /assets/fonts e troque as URLs abaixo (veja o README). */
+@font-face { font-family: "Crimson Pro"; src: url("/assets/fonts/crimson-pro.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Grenette Pro"; src: url("https://framerusercontent.com/assets/8jKl4U1POfW5jvTQlOh4CBTfQ.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Grenette Pro"; src: url("https://framerusercontent.com/assets/ekR3EsRwRsBFGPhxhcdaiges4ds.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Grenette Pro"; src: url("https://framerusercontent.com/assets/33CHUntoAEua73YuLanbWY5SmY.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
@@ -673,12 +674,23 @@ body.post { --post-accent: var(--post-ink); }
   .site-footer { padding: 28px 20px 40px; margin-top: 24px; }
 }
 
-/* ---------- Hero no computador: título leve, linhas mono iguais ---------- */
+/* ---------- Hero: título em Crimson Pro e nome escrito à mão ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero h1 { font-family: "Crimson Pro", Georgia, serif; font-weight: 400; letter-spacing: -0.025em; }
+.hero .hand-text { display: block; line-height: 0; color: var(--ink); }
+.hero .hand-text svg { display: block; width: 136px; height: 24px; }
+@media (max-width: 699px) {
+  .d-only { display: none; }
+  .hero .kicker { display: flex; justify-content: flex-start; gap: 1ch; }
+  .hero .hand-text { line-height: inherit; color: inherit; }
+  .hero .hand-text svg { display: none; }
+  .hero .hand-text .sr-only { position: static; width: auto; height: auto; clip-path: none; }
+}
 @media (min-width: 700px) {
-  .hero .wrap { gap: 0; padding: 40px 0 112px; }
+  .hero .wrap { gap: 0; padding: 24px 0 88px; }
   .hero .kicker, .hero .sub { font-family: var(--mono); font-weight: 400; font-size: 17px; line-height: 1.5; letter-spacing: 0; color: rgba(29,29,29,.66); }
-  .hero .kicker { gap: 1ch; margin-bottom: 20px; }
+  .hero .kicker { gap: 1ch; margin-bottom: 22px; }
   .hero .hand-name { height: auto; }
-  .hero h1 { max-width: none; font-weight: 300; font-size: clamp(42px, 5.7vw, 92px); line-height: 1.08; letter-spacing: -0.03em; }
-  .hero .sub { max-width: none; margin-top: 30px; }
+  .hero h1 { max-width: none; font-size: clamp(56px, min(6.6vw, 13.5vh), 108px); line-height: 1.1; }
+  .hero .sub { max-width: none; margin-top: 32px; }
 }
