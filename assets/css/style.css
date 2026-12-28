@@ -672,3 +672,13 @@ body.post { --post-accent: var(--post-ink); }
 
   .site-footer { padding: 28px 20px 40px; margin-top: 24px; }
 }
+
+/* ---------- Hero no computador: título leve, linhas mono iguais ---------- */
+@media (min-width: 700px) {
+  .hero .wrap { gap: 0; padding: 40px 0 112px; }
+  .hero .kicker, .hero .sub { font-family: var(--mono); font-weight: 400; font-size: 17px; line-height: 1.5; letter-spacing: 0; color: rgba(29,29,29,.66); }
+  .hero .kicker { gap: 1ch; margin-bottom: 20px; }
+  .hero .hand-name { height: auto; }
+  .hero h1 { max-width: none; font-weight: 300; font-size: clamp(42px, 5.7vw, 92px); line-height: 1.08; letter-spacing: -0.03em; }
+  .hero .sub { max-width: none; margin-top: 30px; }
+}
