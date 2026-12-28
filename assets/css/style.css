@@ -617,29 +617,60 @@ body.post { --post-accent: var(--post-ink); }
 /* margem direita negativa = borda transparente da imagem, para o papel encostar no fim da coluna */
 @media (min-width: 760px) { .post-body .paper-note { float: right; width: 310px; margin: -18px -23px 16px 14px; } .post-body h2, .post-body .post-figure { clear: right; } }
 
-/* ---------- Celular: header alinhado e home redesenhada ---------- */
-@media (max-width: 699px) { :root { --gutter: 20px; } }
+/* ---------- Celular: uma coisa por vez ---------- */
+.menu-btn { display: none; }
 @media (max-width: 699px) {
-  .site-header { padding: 18px 20px; }
+  :root { --gutter: 20px; }
+
+  /* Header: logo + um botão. O menu abre em tela cheia (assets/js/main.js). */
+  .site-header { padding: 16px 20px; }
   .site-header .logo { margin-left: -2px; }
-  .site-footer { padding: 28px 20px 40px; margin-top: 24px; }
-  .site-nav { gap: 18px; }
-  .site-nav a { font-weight: 500; font-size: 13px; }
-  .site-nav a[href$="#contact"] { display: none; } /* o contato fica no rodapé */
+  .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .menu-btn i { grid-area: 1 / 1; display: block; width: 24px; height: 1.5px; background: currentColor; transition: transform .28s ease; }
+  .menu-btn i:first-child { transform: translateY(-4px); }
+  .menu-btn i:last-child { transform: translateY(4px); }
+  .has-menu .site-nav { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 20px 60px; background: inherit; background-color: var(--beige); visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s .25s; }
+  .has-menu body.paper .site-nav { background-color: var(--paper); }
+  .has-menu body.post .site-nav { background-color: var(--post); }
+  .has-menu .site-nav a { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.25; letter-spacing: -0.025em; text-transform: none; color: inherit; }
+  .has-menu .site-nav a[aria-current="page"] { text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .menu-open { overflow: hidden; }
+  .menu-open .site-header { z-index: 1100; }
+  .menu-open .site-header .logo, .menu-open .menu-btn { position: relative; z-index: 2; }
+  .menu-open .site-nav { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+  .menu-open .menu-btn i:first-child { transform: rotate(45deg); }
+  .menu-open .menu-btn i:last-child { transform: rotate(-45deg); }
 
+  /* Topo: só a frase fala alto. */
   .hero { padding: 0 20px; }
-  .hero .wrap { align-items: flex-start; text-align: left; min-height: 0; padding: 44px 0 0; gap: 0; }
-  .hero .kicker { justify-content: flex-start; font-family: var(--serif); font-weight: 400; font-size: 20px; letter-spacing: 0; color: var(--ds-green); margin-bottom: 6px; }
-  .hero h1 { font-size: min(10.2vw, 60px); line-height: 1.06; letter-spacing: -0.03em; }
-  .hero .sub { margin-top: 18px; font-family: var(--serif); font-size: 19px; line-height: 1.4; max-width: 30ch; color: rgba(29,29,29,.75); }
+  .hero .wrap { align-items: flex-start; text-align: left; min-height: 0; padding: 64px 0 0; gap: 0; }
+  .hero .kicker, .hero .sub { font-family: var(--serif); font-weight: 400; font-size: 17px; line-height: 1.45; letter-spacing: 0; color: rgba(29,29,29,.62); }
+  .hero .kicker { display: block; margin-bottom: 10px; }
+  .hero .hand-name { height: auto; }
+  .hero h1 { font-size: min(10.2vw, 60px); line-height: 1.08; letter-spacing: -0.03em; }
+  .hero .sub { margin-top: 20px; max-width: 30ch; }
 
-  .work { padding: 48px 20px 72px; }
-  .work .wrap { gap: 18px; }
-  .work-head { align-items: baseline; }
-  .work-head h2 { font-weight: 400; font-size: 24px; }
-  .bookshelf { gap: 14px; border-radius: 0; overflow: visible; }
-  .book-tile { padding: 20px 22px 20px; border-radius: 18px; }
-  .book-tile .shelf { height: 292px; }
+  /* Trabalhos: rótulo discreto em cima, "All projects" só depois dos cards. */
+  .work { padding: 88px 20px 64px; }
+  .work .wrap { gap: 0; }
+  .work-head { display: contents; }
+  .work-head h2 { order: 1; margin-bottom: 14px; font-weight: 400; font-size: 17px; line-height: 1.4; letter-spacing: 0; color: rgba(29,29,29,.62); }
+  .bookshelf { order: 2; gap: 36px; border-radius: 0; overflow: visible; }
+  .work-head .link-all { order: 3; align-self: flex-start; margin-top: 44px; font-family: var(--serif); font-size: 22px; letter-spacing: -0.01em; text-transform: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+  /* Card: a cor e o livro; embaixo, título e uma linha. */
+  .book-tile { padding: 0; background: none; border-radius: 0; overflow: visible; }
+  .book-tile .shelf { height: 348px; background: var(--tile); border-radius: 18px; }
   .book-tile .shelf .book { zoom: 1.38; }
-  .book-tile .info .title { font-weight: 400; font-size: min(6.3vw, 32px); line-height: 1.15; letter-spacing: -0.015em; }
+  .book-tile .cover .front { box-shadow: 0 8px 16px -8px rgba(0,0,0,.28); }
+  .book-tile .page-right { box-shadow: none; }
+  .book-tile .info { padding-top: 14px; gap: 2px; }
+  .book-tile .info .title { order: 1; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; }
+  .book-tile .info .row { order: 2; font-family: var(--serif); font-size: 16px; line-height: 1.4; letter-spacing: 0; text-transform: none; color: rgba(29,29,29,.62); }
+  .book-tile .info .row span:last-child, .book-tile .info .foot { display: none; }
+
+  /* O Bruce espera a pessoa começar a rolar. */
+  .at-top .bruce { opacity: 0 !important; pointer-events: none; }
+
+  .site-footer { padding: 28px 20px 40px; margin-top: 24px; }
 }

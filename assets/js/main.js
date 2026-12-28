@@ -75,6 +75,36 @@
   });
 })();
 
+// Menu do celular: um botão que abre os mesmos links em tela cheia.
+(function mobileMenu() {
+  const nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  const root = document.documentElement;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "menu-btn";
+  btn.innerHTML = "<i></i><i></i>";
+  nav.id = nav.id || "site-nav";
+  btn.setAttribute("aria-controls", nav.id);
+  const set = (open) => {
+    root.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  nav.before(btn);
+  root.classList.add("has-menu");
+  set(false);
+  btn.addEventListener("click", () => set(!root.classList.contains("menu-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
+  window.matchMedia("(min-width: 700px)").addEventListener("change", () => set(false));
+  window.addEventListener("pageshow", () => set(false));
+
+  const top = () => root.classList.toggle("at-top", window.scrollY < 160);
+  top();
+  window.addEventListener("scroll", top, { passive: true });
+})();
+
 // Visitas: Vercel Web Analytics (sem cookies). Só roda no domínio do site.
 (function analytics() {
   if (!/(^|\.)brunariserio\.com$/.test(location.hostname)) return;
